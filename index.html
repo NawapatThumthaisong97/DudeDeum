@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dudedeum ปาร์ตี้เกมปีใหม่</title>
+<meta name="claude:search" content="ปาร์ตี้เกมการ์ดสำหรับวงเพื่อนช่วงปีใหม่ กดสุ่มการ์ด 78 ใบ มีคำสั่งดื่มทีละจิบ ภารกิจ โรล โหวต และมินิเกม การ์ดแต่ละใบเป็นฉากการ์ตูนจิบิที่สุ่มตัวละครใหม่ทุกครั้ง ธีมปาร์ตี้กลางคืน มีพลุ ธงราว และปุ่มแบบเกม เล่นได้บนมือถือ iPad และคอม เหมือนเกมการ์ดวงเหล้าหรือเกมไพ่ปาร์ตี้">
+<meta name="theme-color" content="#241236">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="sky" aria-hidden="true"><svg id="bunting" class="bunting"></svg><svg id="fireworks" class="fireworks"></svg></div>
+
+<header class="top">
+  <h1 class="logo">dude<span>deum</span><b>2027</b></h1>
+  <div class="count" id="count">78 ใบ</div>
+  <button class="icon-btn" id="openSettings" aria-label="ตั้งค่าเกม ผู้เล่น และรูปของฉัน">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3L5.5 5.5"/></svg>
+  </button>
+</header>
+
+<main class="layout">
+  <section class="stage">
+    <div class="players" id="players" aria-label="ผู้เล่น แตะชื่อเพื่อนับจิบ"></div>
+    <div class="role-strip" id="roleStrip" hidden></div>
+    <div class="deck">
+      <div class="under u1"></div><div class="under u2"></div>
+      <article class="card" id="card" aria-live="polite"></article>
+    </div>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <div class="panel-head"><h2>ผู้เล่นในวง</h2><span>แตะชื่อเพื่อนับจิบ</span></div>
+      <div class="players big" id="playersBig"></div>
+    </section>
+    <section class="panel role" id="rolePanel">
+      <h2>โรลที่ใช้อยู่</h2>
+      <p id="roleText">ยังไม่มีใครได้ตำแหน่ง รอแป๊บ</p>
+    </section>
+    <section class="history">
+      <h2>ประวัติความซวย</h2>
+      <div class="hist" id="hist"></div>
+    </section>
+  </aside>
+
+  <footer class="controls">
+    <div class="modes" role="group" aria-label="ระดับการดื่ม" id="modes">
+      <button data-mode="light">สายอ่อน</button>
+      <button data-mode="normal">สายกลาง</button>
+      <button data-mode="water">สายน้ำเปล่า</button>
+    </div>
+    <div class="btns">
+      <button class="shuffle" id="shuffle" aria-label="สับการ์ดใหม่ทั้งกอง">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h4l10 10h4M3 17h4l3-3M14 10l3-3h4M18 4l3 3-3 3M18 14l3 3-3 3"/></svg><span>สับใหม่</span>
+      </button>
+      <button class="draw" id="draw">สุ่มดิ รออะไร</button>
+    </div>
+  </footer>
+</main>
+
+<div class="sheet" id="settings" role="dialog" aria-modal="true" aria-labelledby="setTitle" hidden>
+  <div class="sheet-box">
+    <div class="sheet-head"><h2 id="setTitle">ตั้งค่าวง</h2><button class="icon-btn" id="closeSettings" aria-label="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+
+    <h3>ผู้เล่น <small>2 ถึง 12 คน เรียงตามที่นั่ง</small></h3>
+    <div id="editPlayers" class="edit-players"></div>
+    <div class="row-btns">
+      <button class="soft" id="addPlayer">เพิ่มผู้เล่น</button>
+      <button class="soft" id="resetSips">ล้างแต้มจิบ</button>
+    </div>
+
+    <h3>รูปของฉัน <small>เก็บไว้ในเครื่องนี้เท่านั้น</small></h3>
+    <p class="note">เพิ่มรูปมีมหรือรูปเพื่อนได้ทีละหลายรูป แล้วเปิดสวิตช์ให้การ์ดสุ่มรูปของคุณขึ้นมาแทนฉากวาด</p>
+    <div class="row-btns">
+      <label class="soft file" for="files">เลือกรูป<input id="files" type="file" accept="image/*" multiple></label>
+      <button class="soft" id="clearImgs">ลบรูปทั้งหมด</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="useImgs"><span>ใช้รูปของฉันบนการ์ด</span><em id="imgCount">ยังไม่มีรูป</em></label>
+
+    <h3>เล่นแบบดูแลกัน</h3>
+    <p class="note">การ์ดสั่งแค่ทีละจิบ ไม่มีสั่งหมดแก้ว · สายอ่อนไม่เกิน 1 จิบต่อใบ · สายน้ำเปล่าใช้น้ำหรือโซดาแทน · ใครไม่ไหวพักได้ทุกเมื่อ · ดื่มแล้วไม่ขับ</p>
+
+    <div class="row-btns end">
+      <button class="soft danger" id="newGame">เริ่มเกมใหม่ทั้งหมด</button>
+      <button class="draw small" id="doneSettings">เสร็จแล้ว</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/game.js"></script>
+</body>
+</html>
