@@ -147,7 +147,8 @@ h1, h2, h3, p { margin: 0; }
 .shuffle:active, .draw:active { transform: translateY(4px); box-shadow: inset 0 -3px 0 rgba(0,0,0,.15), 0 2px 0 var(--deep); }
 
 /* wide screens: iPad and computer */
-@media (min-width: 820px) {
+@media (max-width: 899px) { .top, .layout { max-width: 620px; } }
+@media (min-width: 900px) {
   .top { padding: 46px 32px 8px; }
   .logo { font-size: 36px; }
   .count { font-size: 15px; }
@@ -172,8 +173,8 @@ h1, h2, h3, p { margin: 0; }
 .panel h2, .history h2 { font-weight: 600; font-size: 17px; }
 .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
 .panel-head span { font-size: 13px; color: var(--sub); }
-.players.big { flex-wrap: wrap; overflow: visible; padding: 0; }
-.players.big .player { flex: 1 1 140px; }
+.players.big { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); overflow: visible; padding: 0; }
+.players.big .player { min-width: 0; }
 .panel.role { background: #DCCFFF; gap: 4px; }
 .panel.role p { font-size: 16px; line-height: 1.45; }
 .panel.role p.empty { color: var(--sub); font-size: 15px; }
