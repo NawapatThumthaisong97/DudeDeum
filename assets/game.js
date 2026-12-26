@@ -10,6 +10,7 @@
   const AV_BG = ['#FFD8A8', '#FFC6CA', '#DCCFFF', '#BDEFE4', '#C7DCFF', '#FFD3EC'];
   const ITEM = { pass: 'ผ่าน', toss: 'โยน', mirror: 'กระจก' };
   const N = D.cards.length;
+  const byChip = (t) => D.cards.find((c) => c.chip === t) || D.cards[0];
 
   // ---------- drawing ----------
   function figure(ci, pose) {
@@ -44,7 +45,13 @@
     };
   }
   function valid(s) {
-    return s && s.v === 1 && Array.isArray(s.players) && s.players.length >= 2 && Array.isArray(s.order) && s.order.length === N;
+    if (!(s && s.v === 1 && Array.isArray(s.players) && s.players.length >= 2 && Array.isArray(s.order) && s.order.length <= N)) return false;
+    if (s.order.length < N) {   // a game saved before new cards were added: shuffle the new ones into the cards not drawn yet
+      const have = new Set(s.order), extra = [...Array(N).keys()].filter((k) => !have.has(k));
+      s.order = s.order.slice(0, s.pos).concat(shuffled(s.order.slice(s.pos).concat(extra)));
+      s.ended = false;
+    }
+    return true;
   }
   function save() {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { /* private mode */ }
@@ -93,7 +100,7 @@
     const names = P().map((p) => p.name), mode = S.mode, useImgs = S.useImgs;
     S = fresh(names); S.mode = mode; S.useImgs = useImgs;
     save(); render(true);
-    toast('สับการ์ดใหม่แล้ว ครบ 78 ใบ');
+    toast(`สับการ์ดใหม่แล้ว ครบ ${N} ใบ`);
   }
   function addSip(pi) {
     P()[pi].sips += 1; save(); renderPlayers();
@@ -158,11 +165,11 @@
     const el = $('card');
     let html;
     if (!S.cur) {
-      const c = D.cards[70];
+      const c = byChip('ชนแก้ว');
       el.style.setProperty('--bg', '#FFE9A8'); el.style.setProperty('--deep2', '#3B2B3F');
       html = `<div class="art">${fxSVG(0)}${sceneSVG(c, [0, 2], 'ตัวละครสองตัวชนแก้วฉลองปีใหม่')}<span class="chip cat">${icon('special')}dudedeum</span></div>
         <div class="card-body"><p class="card-text">พร้อมยัง? ตั้งชื่อเพื่อนในวงที่ปุ่มฟันเฟืองมุมขวาบน แล้วกดสุ่มเพื่อเปิดใบแรก</p>
-        <div class="card-foot"><span class="sip">78 ใบ · 6 หมวด</span><span class="tag">ตาแรก: ${esc(nameOf(((S.turn % P().length) + P().length) % P().length))}</span></div></div>`;
+        <div class="card-foot"><span class="sip">${N} ใบ · 6 หมวด</span><span class="tag">ตาแรก: ${esc(nameOf(((S.turn % P().length) + P().length) % P().length))}</span></div></div>`;
     } else {
       const card = D.cards[S.cur.i], cat = D.cats[card.cat];
       const lead = D.chars[S.cur.cast[0]].n;
@@ -191,11 +198,11 @@
     if (animate) { el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter'); }
   }
   function renderEnd() {
-    const el = $('card'), c = D.cards[71];
+    const el = $('card'), c = byChip('พักยก');
     el.style.setProperty('--bg', '#FFD3EC'); el.style.setProperty('--deep2', '#D13B88');
     const top = P().map((p, i) => [p.sips, i]).sort((a, b) => b[0] - a[0])[0];
     el.innerHTML = `<div class="art">${fxSVG(0)}${sceneSVG(c, [1, 4], 'ตัวละครพักดื่มน้ำ')}<span class="chip cat">${icon('special')}หมดกอง</span></div>
-      <div class="card-body"><p class="card-text">ครบ 78 ใบแล้ว! ${top && top[0] > 0 ? `แชมป์คืนนี้คือ ${esc(nameOf(top[1]))} จิบไป ${top[0]}` : 'ทุกคนรอดมาได้'} ดื่มน้ำสักแก้ว แล้วกดสับใหม่ถ้ายังไหว</p>
+      <div class="card-body"><p class="card-text">ครบ ${N} ใบแล้ว! ${top && top[0] > 0 ? `แชมป์คืนนี้คือ ${esc(nameOf(top[1]))} จิบไป ${top[0]}` : 'ทุกคนรอดมาได้'} ดื่มน้ำสักแก้ว แล้วกดสับใหม่ถ้ายังไหว</p>
       <div class="card-act"><button class="hot" data-act="reshuffle">สับใหม่ เล่นต่อ</button></div></div>`;
     el.classList.remove('enter'); void el.offsetWidth; el.classList.add('enter');
   }

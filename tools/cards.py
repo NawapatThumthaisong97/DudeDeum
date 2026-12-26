@@ -1,4 +1,4 @@
-# The 78 cards. Each card has its own scene: 1 or 2 characters at the same scale acting out one moment.
+# The 102 cards. Each card has its own scene: 1 or 2 characters at the same scale acting out one moment.
 # Characters are picked at random every draw; the poses, place and props belong to the card.
 from art import *
 
@@ -199,11 +199,66 @@ CARDS = [
      S('floor', L='film', R='gasp', back=scoreboard(150, 30), front=br('ตาฉันเหรอ'))),
     ('special', 0, 'ล้างโรลทั้งหมด ทุกคนกลับเป็นคนธรรมดา', 'ทั้งวง', 'หมดเวลาโรล',
      S('floor', L='wai', R='cheer', back=label(150, 16, 'โรลหมดอายุ', '#fff', -4, 14) + sparkle(110, 60, 0.8), front=br('อิสระ!')), 'clear'),
+    # ================= second batch (cards 79 to 102) =================
+    # ดื่ม +5
+    ('drink', 1, 'ใครนอนดึกที่สุดเมื่อคืน ดื่ม', 'คนนอนดึกที่สุด', 'นอนดึก',
+     S('nightL', L='yawn', R='lol', back=clock(150, 22, '03:12'), front=br('นอนกี่โมง?'))),
+    ('drink', 1, 'ใครมีรูปในมือถือเกิน 5,000 รูป ดื่ม', 'คนรูปเต็มเครื่อง', 'รูปเต็มเครื่อง',
+     S('floor', L='phone', R='gasp', back=label(118, -8, 'รูปทั้งหมด 5,231', '#fff', -4, 14), front=br('เยอะไป!'))),
+    ('drink', 1, 'ใครยังไม่ได้ซื้อของขวัญปีใหม่ให้ใครเลย ดื่ม', 'คนยังไม่ซื้อของขวัญ', 'ของขวัญอยู่ไหน',
+     S('party', L='think', R='gasp', back=gift(150, 204), front=bl('ลืมเลย...'))),
+    ('drink', 2, 'ใครเคยตกรถ ตกเรือ หรือตกเครื่องบิน ดื่ม', 'คนเคยตกรถ', 'รถออกแล้ว',
+     S('floor', L='sulk', R='lol', back=van(150, 150), front=br('รถออกแล้ว!'))),
+    ('drink', 1, 'ใครใส่ถุงเท้าคนละคู่อยู่ตอนนี้ ดื่ม ถ้าไม่ได้ใส่ถุงเท้า รอดไป', 'คนใส่ถุงเท้าคนละคู่', 'คนละคู่',
+     S('floor', L='gasp', R='lol', back=socks(150, 214), front=br('คนละคู่!'))),
+    # ภารกิจ +5
+    ('mission', 1, 'พูดแบบหุ่นยนต์จนกว่าจะถึงตาคุณอีกครั้ง', 'คนเปิดการ์ด', 'โหมดหุ่นยนต์',
+     S('floor', L='mc', R='lol', back=label(214, -8, 'โหมดหุ่นยนต์', '#C9E9FF', -4, 14), front=bl('รับ ทราบ'))),
+    ('mission', 1, 'เซลฟี่กับทุกคนในวงให้ครบภายใน 10 วินาที', 'คนเปิดการ์ด', 'เซลฟี่หมู่',
+     S('lights', L='film', R='cheer', back=flash(150, 64), front=br('ยิ้ม!'))),
+    ('mission', 1, 'เลียนแบบเสียงหัวเราะของคนทางขวาให้เหมือนที่สุด', 'คนเปิดการ์ด', 'ขำเลียนแบบ',
+     S('floor', L='lol', R='gasp', front=br('ไม่เหมือน!'))),
+    ('mission', 2, 'เล่ามุกตลกหนึ่งมุก ถ้าไม่มีใครขำเลย ดื่ม', 'คนเปิดการ์ด', 'มุกแป้ก',
+     S('spot', L='mc', R='sulk', Lt='translate(0 50) scale(0.78)', back=SPOT_L, front=br('ไม่ขำ...'))),
+    ('mission', 1, 'ยืนขาเดียวค้างไว้ 10 วินาที ห้ามจับอะไร', 'คนเปิดการ์ด', 'ขาเดียว',
+     S('floor', L='dance', R='film', back=countdown_text('10', 150, 30, 36), front=br('อีกห้าวิ!'))),
+    # โรล +3
+    ('role', 1, 'คุณเป็นนักข่าวซุบซิบ ถามใครก็ได้หนึ่งคำถามต่อรอบ ใครไม่ยอมตอบ ดื่ม', ROLE_TAG, 'นักข่าวซุบซิบ',
+     S('floor', L='mc', R='gasp', back=label(108, -8, 'ข่าวซุบซิบ', '#FFF3B0', -4, 14), front=br('ห้ามถาม!'))),
+    ('role', 1, 'คุณเป็นเจ้าของคำว่า "เมา" ใครพูดคำนี้ คนนั้นดื่ม', ROLE_TAG, 'ห้ามพูดว่าเมา',
+     S('floor', L='gasp', R='whistle', back=nosign('เมา', 150, 20), front=bl('ไม่เมา!'))),
+    ('role', 1, 'คุณเป็นกองเชียร์ ทุกครั้งที่คนทางซ้ายดื่ม คุณต้องพูดว่า "เก่งมาก" ถ้าลืม ดื่ม', ROLE_TAG, 'กองเชียร์',
+     S('lights', L='chug', R='cheer', front=br('เก่งมาก!'))),
+    # โหวต +4
+    ('vote', 1, 'ใครน่าจะเลิกทำตามเป้าหมายปีใหม่เป็นคนแรก', VOTE_TAG, 'เลิกก่อน',
+     S('floor', L='sulk', R='lol', back=calendar(150, 20), front=br('ม.ค. ก็เลิก'))),
+    ('vote', 1, 'ใครน่าจะดังในโซเชียลก่อนใคร', VOTE_TAG, 'ล้านวิว',
+     S('notif', L='cool', R='film', front=br('ล้านวิว!'))),
+    ('vote', 1, 'ใครน่าจะลืมวันเกิดเพื่อนบ่อยที่สุด', VOTE_TAG, 'ลืมวันเกิด',
+     S('partyL', L='think', R='sulk', back=cake(150, 206), front=bl('วันนี้เหรอ?'))),
+    ('vote', 1, 'ใครติดมือถือที่สุดในวงคืนนี้', VOTE_TAG, 'ติดจอ',
+     S('notif', L='phone', R='sulk', front=br('วางได้ยัง'))),
+    # มินิเกม +4
+    ('game', 1, 'ต่อคำ คนเปิดพูดคำหนึ่งคำ คนถัดไปพูดคำที่ขึ้นต้นด้วยพยางค์สุดท้าย ใครต่อไม่ได้ ดื่ม', 'คนที่ต่อไม่ได้', 'ต่อคำ',
+     S('floor', L='think', R='mc', front=br('ช้างน้ำ!'))),
+    ('game', 1, 'เลขบอมบ์ คนเปิดแอบเลือกเลข 1 ถึง 20 ทุกคนนับวนขวา ใครพูดเลขนั้น ดื่ม', 'คนที่โดนบอมบ์', 'เลขบอมบ์',
+     S('floor', L='think', R='gasp', back=bomb(150, 40), front=br('ตูม!'))),
+    ('game', 1, 'ใบ้คำ คนเปิดทำท่าใบ้คำว่า "พลุ" ห้ามพูด ถ้าไม่มีใครทายได้ใน 30 วินาที คนเปิดดื่ม', 'คนเปิดการ์ด', 'ใบ้คำ',
+     S('sky', L='cheer', R='think', front=br('ดาวตก?'))),
+    ('game', 1, 'หาของสีแดงใกล้ตัวมาโชว์ให้เร็วที่สุด คนสุดท้ายที่หาได้ ดื่ม', 'คนที่ช้าที่สุด', 'หาสีแดง',
+     S('floor', L='cheer', R='gasp', back=label(214, -6, 'สีแดง!', '#FF7A8A', -4, 16), front=bl('เจอแล้ว!'))),
+    # พิเศษ +3
+    ('special', 1, 'สลับที่นั่งกับใครก็ได้ในวง แล้วชนแก้วกันสองคน', 'คนเปิดการ์ดและคนที่ถูกเลือก', 'แลกที่',
+     S('chairs', L='dance', R='cheer', Lt='translate(0 50) scale(0.78)', Rt='translate(300 50) scale(-0.78 0.78)', front=burst(150, 104, 16, '#fff'))),
+    ('special', 0, 'ขอบคุณปีนี้ ทุกคนบอกขอบคุณคนทางซ้ายหนึ่งเรื่องที่เกิดขึ้นในปีนี้', 'ทุกคน', 'ขอบคุณนะ',
+     S('lights', L='wai', R='cheer', back=heart(150, 70), front=br('ขอบคุณนะ'))),
+    ('special', 0, 'การ์ดผ่านอีกใบ เก็บไว้ใช้ข้ามคำสั่งได้หนึ่งครั้ง', 'เก็บไว้ใช้ทีหลัง', 'ผ่านอีกใบ',
+     S('spot', L='cool', R='gasp', back=burst(74, 18, 34, '#FFF3B0') + stk(74, 18, 56, 36, '#FFD34D', -6, txt(0, 7, 'ผ่าน!', 16)), front=br('อีกแล้ว!')), 'pass'),
 ]
 
 CARDS = [c if len(c) == 7 else c + (None,) for c in CARDS]
-assert len(CARDS) == 78, len(CARDS)
+assert len(CARDS) == 102, len(CARDS)
 _count = {}
 for _c in CARDS:
     _count[_c[0]] = _count.get(_c[0], 0) + 1
-assert _count == {'drink': 16, 'mission': 16, 'role': 10, 'vote': 14, 'game': 12, 'special': 10}, _count
+assert _count == {'drink': 21, 'mission': 21, 'role': 13, 'vote': 18, 'game': 16, 'special': 13}, _count

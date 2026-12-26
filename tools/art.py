@@ -298,3 +298,28 @@ ENV = {
     'sky': '<rect x="-10" y="-30" width="320" height="140" fill="#2B2F6B" opacity="0.85"/>' + sky_fireworks() + FLOOR,
     'floor': FLOOR,
 }
+
+
+# ---------- props added with the second batch of cards ----------
+def gift(x, y, s=1):
+    return (f'<g transform="translate({x} {y}) scale({s})"><rect x="-26" y="-20" width="52" height="40" rx="5" fill="#FF7FB6" stroke="{PL}" stroke-width="3"/>'
+            f'<rect x="-30" y="-30" width="60" height="14" rx="4" fill="#FF5A5F" stroke="{PL}" stroke-width="3"/><path d="M-5 -30v50h10v-50z" fill="#FFE066" stroke="{PL}" stroke-width="2.5"/>'
+            f'<path d="M0 -30q-18-18-22-4q2 6 22 4q18-18 22-4q-2 6-22 4z" fill="#FFE066" stroke="{PL}" stroke-width="2.5" stroke-linejoin="round"/></g>')
+
+
+def socks(x, y):
+    one = lambda dx, c, r: (f'<g transform="translate({dx} 0) rotate({r})"><path d="M-8 -26h16v26q0 4 4 6l8 4q6 4 2 10h-22q-8 0-8-8z" fill="{c}" stroke="{PL}" stroke-width="3" stroke-linejoin="round"/>'
+                            f'<path d="M-8 -20h16" stroke="#fff" stroke-width="3"/></g>')
+    return f'<g transform="translate({x} {y})">{one(-16, "#7FD3FF", -8)}{one(18, "#FFB627", 10)}</g>'
+
+
+def cake(x, y):
+    return (f'<g transform="translate({x} {y})"><rect x="-30" y="-14" width="60" height="30" rx="6" fill="#FFD3EC" stroke="{PL}" stroke-width="3"/>'
+            f'<path d="M-30 -4q8 8 15 0t15 0t15 0t15 0" fill="none" stroke="#fff" stroke-width="3"/><rect x="-3" y="-32" width="6" height="18" rx="2" fill="#7FD3FF" stroke="{PL}" stroke-width="2"/>'
+            f'<path d="M0 -36q-5-6 0-12q5 6 0 12z" fill="#FFB627" stroke="{PL}" stroke-width="2"/><ellipse cx="0" cy="18" rx="38" ry="6" fill="#fff" stroke="{PL}" stroke-width="2.5"/></g>')
+
+
+def bomb(x, y):
+    return (f'<g transform="translate({x} {y})"><circle r="22" fill="{PL}"/><circle cx="-7" cy="-7" r="6" fill="#fff" opacity="0.35"/>'
+            f'<rect x="-7" y="-30" width="14" height="10" rx="3" fill="#8A90A6" stroke="{PL}" stroke-width="2.5"/><path d="M0 -30q6-14 18-12" fill="none" stroke="#C99A62" stroke-width="3"/>'
+            f'{burst(20, -44, 9, "#FFE066")}{txt(0, 6, "20", 15, "#fff")}</g>')
