@@ -28,7 +28,7 @@
 .case-page .note b { color: var(--txt); font-weight: 500; }
 .note.light { color: var(--mute); }
 .kicker { font-size: 13px; color: var(--mute); letter-spacing: .3px; }
-.big { font-weight: 600; font-size: 26px; line-height: 1.2; }
+.big, .cz .big { font-weight: 600; font-size: 26px; line-height: 1.2; }
 .txt { font-size: 15px; line-height: 1.55; color: #D8D0DF; }
 .sec { font-weight: 600; font-size: 16px; margin-top: 4px; color: var(--txt); }
 .score { text-align: center; color: var(--mute); font-size: 14px; }
@@ -37,7 +37,7 @@
 .cz { position: relative; border: 1.5px solid var(--line); border-radius: 18px; background: var(--panel); overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 .cz.pad { padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
 .cz h2 { font-weight: 600; font-size: 18px; }
-.cz .noir { width: 100%; height: auto; aspect-ratio: 320 / 220; max-height: 300px; }
+.cz .noir { width: 100%; height: clamp(190px, 60vw, 300px); }
 .cz-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
 .cz.role.bad { border-color: #5C1A22; box-shadow: 0 0 0 1px rgba(229,56,59,.25), 0 12px 34px rgba(229,56,59,.18); }
 .cz.role.good { border-color: #22385C; box-shadow: 0 0 0 1px rgba(59,125,255,.2), 0 12px 34px rgba(59,125,255,.14); }
@@ -75,7 +75,7 @@
 .case-page .sheet { background: rgba(5,4,8,.8); }
 .case-page .sheet-box { background: var(--panel); border: 1.5px solid var(--line); box-shadow: 0 20px 50px rgba(0,0,0,.6); color: var(--txt); }
 .case-page .sheet h3 { color: var(--txt); }
-.case-page .toast { background: var(--panel2); border: 1.5px solid var(--line); color: var(--txt); box-shadow: 0 10px 30px rgba(0,0,0,.6); }
+.case-page .toast { bottom: 104px;  background: var(--panel2); border: 1.5px solid var(--line); color: var(--txt); box-shadow: 0 10px 30px rgba(0,0,0,.6); }
 
 /* avatars */
 .av { width: 38px; height: 38px; flex: none; border-radius: 999px; overflow: hidden; background: #0B0A10; border: 1.5px solid var(--rim); box-shadow: 0 0 10px color-mix(in srgb, var(--rim) 45%, transparent); }
@@ -109,8 +109,9 @@ button.card { min-height: 66px; font: inherit; font-size: 13.5px; cursor: pointe
 .secret-box.answer.no .names { color: #FF8A90; }
 
 /* night script */
+.cz.night .noir { margin: -18px -16px 4px; width: calc(100% + 32px); height: 170px; }
 .cz.night { padding: 18px 16px; display: flex; flex-direction: column; gap: 10px; background: linear-gradient(#141020, #0E0B14); }
-.say { font-weight: 600; font-size: 30px; line-height: 1.25; color: #fff; text-shadow: 0 0 18px rgba(140,160,255,.35); }
+.say, .cz .say { font-weight: 600; font-size: 30px; line-height: 1.25; color: #fff; text-shadow: 0 0 18px rgba(140,160,255,.35); }
 .seats.compact .seat { padding: 8px; }
 
 /* scene tiles */
@@ -173,7 +174,7 @@ button.op { min-height: 40px; border: 1px solid transparent; color: #D8D0DF; fon
   .seats.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .btns.sticky { max-width: 1040px; }
   .case-page .tabs, .case-page .top { max-width: 1040px; }
-  .cz .noir { max-height: 340px; }
-  .say { font-size: 38px; }
+  .cz .noir { height: 340px; }
+  .say, .cz .say { font-size: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }

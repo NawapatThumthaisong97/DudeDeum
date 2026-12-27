@@ -31,8 +31,8 @@
     const coat = 'M-30 0q-6-30 30-34q36 4 30 34l14 98h-88z';
     let head = '<circle cx="0" cy="-52" r="19"/>';
     if (kind === 'fedora') head += '<path d="M-36 -62q36-10 72 0q-36 8-72 0z"/><path d="M-18 -64q0-22 18-22t18 22z"/>';
-    if (kind === 'hood') head = '<path d="M-26 -36q-6-44 26-44t26 44q-26 10-52 0z"/>';
-    if (kind === 'cap') head += '<path d="M-20 -60q20-20 40 0z"/><path d="M14 -62h20v5h-22z"/>';
+    if (kind === 'hood') head = '<path d="M-30 -28q-8-40 30-58q38 18 30 58q-30 12-60 0z"/><path d="M-15 -40q15-22 30 0q-15 9-30 0z" fill="#000" stroke="none"/>';
+    if (kind === 'cap') head += '<path d="M-20 -58q0-20 20-20t20 20z"/><path d="M12 -60q14-2 24 2l-2 4h-22z"/>';
     if (kind === 'lab') head += '<path d="M-12 -55h10M2 -55h10" stroke="' + rim + '" stroke-width="2.5"/>';
     const fill = kind === 'lab' ? '#2A3136' : '#05040A';
     return `<g transform="translate(${x} ${y}) scale(${s})"><g fill="none" stroke="${rim}" stroke-width="5" filter="url(#${id}b)" opacity=".9"><path d="${coat}"/>${head.replace(/<path d="M-12[^>]*>/, '')}</g>
@@ -50,7 +50,7 @@
     let glow = '#FF3B47', fig = '';
     switch (kind) {
       case 'forensic': glow = '#2FD0B0';
-        fig = body(130, 120, 0.95, 'lab', '#7DF5DA', id) + `<g transform="translate(206 150)"><path d="M-16 -30h32v44h-32z" fill="#E6EEF2" fill-opacity=".85" stroke="#7DF5DA" stroke-width="1.5"/><rect x="-16" y="-30" width="32" height="8" fill="#E5383B"/><text x="0" y="0" font-size="10" text-anchor="middle" fill="#111">หลักฐาน</text></g>`
+        fig = body(130, 120, 0.95, 'lab', '#7DF5DA', id) + `<g transform="translate(206 150)"><path d="M-24 -32h48v50h-48z" fill="#E6EEF2" fill-opacity=".85" stroke="#7DF5DA" stroke-width="1.5"/><rect x="-24" y="-32" width="48" height="9" fill="#E5383B"/><text x="0" y="0" font-size="10" text-anchor="middle" fill="#111">หลักฐาน</text></g>`
           + `<g transform="translate(260 166)"><path d="M-6 -36h12v14l14 26q3 8-6 8h-28q-9 0-6-8l14-26z" fill="#2FD08A" fill-opacity=".55" stroke="#7DF5DA" stroke-width="1.5"/></g>`; break;
       case 'murderer': glow = '#FF2E3B';
         fig = body(160, 118, 1, 'hood', '#FF4D5A', id) + eyes(160, 72, '#FF2E3B', id); break;
@@ -72,10 +72,13 @@
         fig = `<path d="M100 0h120l40 220H60z" fill="#FFF3C8" fill-opacity=".14"/>` + body(160, 120, 1, 'hood', '#FF4D5A', id) + eyes(160, 74, '#FF2E3B', id) + tapeSvg(190, 4); break;
       case 'good': glow = '#3B9BFF';
         fig = body(110, 124, 0.9, 'fedora', '#6FB8FF', id) + body(206, 124, 0.9, 'lab', '#7DF5DA', id) + `<g transform="translate(158 92)"><path d="M0 -22l18 8v14q0 16-18 24q-18-8-18-24v-14z" fill="#FFD23F" stroke="#7A5512" stroke-width="2"/><path d="M-6 0l5 5l9-10" fill="none" stroke="#7A5512" stroke-width="3"/></g>`; break;
+      case 'night': glow = '#5B6CFF';
+        fig = `<circle cx="250" cy="52" r="22" fill="#E9ECFF" opacity=".85"/><circle cx="260" cy="46" r="20" fill="#120F1C"/>`
+          + [[110, 120], [210, 120]].map(([x, y]) => `<path d="M${x - 30} ${y}q30 22 60 0" fill="none" stroke="#C9CFFF" stroke-width="4" stroke-linecap="round"/>` + [-20, -7, 7, 20].map((d) => `<path d="M${x + d} ${y + 10}l${d / 4} 10" stroke="#C9CFFF" stroke-width="3" stroke-linecap="round"/>`).join('')).join(''); break;
       default: glow = '#FF2E3B';
         fig = body(214, 128, 0.85, 'hood', '#FF4D5A', id) + eyes(214, 88, '#FF2E3B', id) + `<path d="M0 220L170 150h40L150 220z" fill="#FF2E3B" fill-opacity=".1"/>`;
     }
-    return `<svg class="noir" viewBox="0 0 320 220" aria-hidden="true">${city(id, glow)}${fig}</svg>`;
+    return `<svg class="noir" viewBox="0 0 320 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${city(id, glow)}${fig}</svg>`;
   }
   function av(i) {
     const c = RIM[i % RIM.length];
@@ -182,7 +185,8 @@
     const f = { setup: renderSetup, deal: renderDeal, table: renderTable, night: renderNight, clues: renderClues, play: renderPlay, lab: renderLab, hunt: renderHunt, end: renderEnd }[S.phase];
     app.innerHTML = f();
     if (S.phase === 'play') paintTimer();
-    window.scrollTo(0, 0);
+    const key = S.phase + ':' + (S.qi || 0) + ':' + (S.step || 0) + ':' + (S.shown ? 1 : 0) + ':' + (S.round || 0) + ':' + ((S.lab && S.lab.step) || 0);
+    if (key !== render.key) { render.key = key; window.scrollTo(0, 0); }
   }
   const btns = (inner) => `<div class="btns sticky">${inner}</div>`;
 
@@ -261,7 +265,7 @@
     if (s.point) body = `<div class="secret-box"><p class="kicker">ชี้ไปที่สองคนนี้</p><p class="names">${shuffled(badTeam()).map((i) => esc(nameOf(i))).join(' และ ')}</p></div>`;
     const ready = !s.pick || (S.pick.ev != null && S.pick.wp != null);
     const last = S.step === st.length - 1;
-    return `<section class="cz night"><p class="kicker">คืนเกิดเหตุ · ขั้น ${S.step + 1} จาก ${st.length} · ${esc(nameOf(S.forensic))} อ่านออกเสียง</p>
+    return `<section class="cz night">${S.step === 0 || s.say === 'ทุกคนลืมตาได้' ? art('night') : ''}<p class="kicker">คืนเกิดเหตุ · ขั้น ${S.step + 1} จาก ${st.length} · ${esc(nameOf(S.forensic))} อ่านออกเสียง</p>
         <h2 class="say">“${s.say}”</h2>${s.hint ? `<p class="note">${s.hint}</p>` : ''}${body}</section>
       ${btns(`<button class="draw" data-act="nightNext"${ready ? '' : ' disabled'}>${ready ? (last ? 'ไปวางกระสุน' : 'ถัดไป') : 'แตะการ์ดแดงและฟ้าให้ครบ'}</button>`)}`;
   }
@@ -310,8 +314,8 @@
     const tries = S.tries.length ? `<div class="tries">${S.tries.map((t) => `<p>${esc(nameOf(t.by))} ไข ${esc(nameOf(t.who))} · ${esc(C.evidence[t.ev])} + ${esc(C.weapons[t.wp])} <b>ไม่ใช่</b></p>`).join('')}</div>` : '';
     const lab = has('labtech') && !S.lab.used ? '<button class="ghost" data-act="lab">ช่างแล็บถาม</button>' : '';
     return `<section class="round-bar"><b>รอบ ${S.round} จาก ${ROUNDS}</b><span>นักนิติ ${esc(nameOf(S.forensic))} · ตราตำรวจเหลือ ${nBadge}</span></section>
-      <div class="tiles">${S.tiles.map((t, ti) => tileHTML(t, ti)).join('')}</div>
       <section class="cz pad">${talk}<p class="note">พูดไล่จากคนทางซ้ายของนักนิติ บอกว่าคิดว่าเป็นการ์ดใบไหนเพราะอะไร นักนิติห้ามพูด</p></section>
+      <div class="tiles">${S.tiles.map((t, ti) => tileHTML(t, ti)).join('')}</div>
       ${tries}
       <p class="sec">การ์ดหน้าแต่ละคน</p>
       <div class="seats">${seats}</div>
