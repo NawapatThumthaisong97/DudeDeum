@@ -338,12 +338,6 @@
     $('help').addEventListener('click', (e) => { if (e.target === $('help')) $('help').hidden = true; });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { $('help').hidden = true; const a = $('acc'); if (a) a.hidden = true; } });
     let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(decorate, 120); });
-    if (location.hash === '#preview-board' || location.hash === '#preview-keeper') {   // PREVIEW ONLY, removed before merge
-      S = fresh(['แบม', 'ต้น', 'มิว', 'โอ๊ต', 'ฟ้า', 'เจ']); startCase();
-      S.sol = { who: S.roles.indexOf('culprit'), item: S.hands[S.roles.indexOf('culprit')].items[1], method: S.hands[S.roles.indexOf('culprit')].methods[2] };
-      S.phase = location.hash === '#preview-board' ? 'play' : 'keeper'; S.shown = true;
-      if (S.phase === 'play') S.tiles.forEach((t) => { t.pick = rnd(6); });
-    }
     decorate(); render();
   }
   const hot = window.claude && window.claude.hot;
