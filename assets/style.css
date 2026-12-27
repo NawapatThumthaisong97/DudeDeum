@@ -224,3 +224,12 @@ h1, h2, h3, p { margin: 0; }
   .card.enter, .player .pop { animation: none; }
   .toast { transition: none; }
 }
+
+/* tabs between the two games */
+.tabs { position: relative; z-index: 2; max-width: 1240px; margin: 0 auto; padding: 30px 18px 0; display: flex; gap: 6px; }
+.tabs a { min-height: 40px; padding: 0 14px; display: inline-flex; align-items: center; border: 2.5px solid var(--ink); border-radius: 999px; background: rgba(255,255,255,.14); color: var(--cream); font-weight: 500; font-size: 14px; text-decoration: none; }
+.tabs a[aria-current="page"] { background: var(--yellow); color: var(--ink); box-shadow: 0 3px 0 var(--deep); }
+.tabs a:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+.tabs + .top { padding-top: 10px; }
+@media (min-width: 900px) { .tabs { padding: 42px 32px 0; } .tabs + .top { padding-top: 10px; } }
+@media (max-width: 899px) { .tabs { max-width: 620px; } }

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฟ้มคดี เกมสืบสวนปาร์ตี้ปีใหม่</title>
+<meta name="claude:search" content="เกมสืบสวนแบบมีบทลับสำหรับวงเพื่อน ส่งมือถือเครื่องเดียวเล่นกัน 4 ถึง 12 คน มีผู้คุมแฟ้มที่รู้คำตอบและใบ้ผ่านแผ่นเบาะแส คนร้ายแฝงตัวอยู่ในวง ทุกคนดูการ์ดหลักฐานและวิธีป่วนของกันและกัน แล้วชี้ตัวหาคนร้าย ธีมปาร์ตี้ปีใหม่กลางคืน ตัวละครการ์ตูนจิบิ คล้ายเกมสืบสวนหาฆาตกรหรือเกมหมาป่า">
+<meta name="theme-color" content="#241236">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/case.css">
+</head>
+<body class="case-page">
+<div class="sky" aria-hidden="true"><svg id="bunting" class="bunting"></svg><svg id="fireworks" class="fireworks"></svg></div>
+
+<nav class="tabs" aria-label="เลือกเกม">
+  <a href="index.html">วงเหล้า dudedeum</a>
+  <a href="case.html" aria-current="page">แฟ้มคดี</a>
+</nav>
+<header class="top">
+  <h1 class="logo">แฟ้ม<span>คดี</span><b>2027</b></h1>
+  <div class="count" id="phaseTag">ตั้งวง</div>
+  <button class="icon-btn" id="openHelp" aria-label="วิธีเล่น">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>
+  </button>
+</header>
+
+<main class="case-main" id="app"></main>
+
+<div class="sheet" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="sheet-box">
+    <div class="sheet-head"><h2 id="helpTitle">วิธีเล่นแฟ้มคดี</h2><button class="icon-btn" id="closeHelp" aria-label="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="note">มีคนป่วนปาร์ตี้ปีใหม่ และคนร้ายอยู่ในวงนี้แหละ ทุกคนยกเว้นผู้คุมแฟ้มมีการ์ดหลักฐาน 4 ใบกับวิธีป่วน 4 ใบวางให้ทุกคนเห็น คนร้ายแอบเลือกหลักฐาน 1 ใบกับวิธีป่วน 1 ใบจากการ์ดของตัวเองเป็นคำตอบของคดี</p>
+    <h3>บทลับ</h3>
+    <p class="note"><b>ผู้คุมแฟ้ม</b> รู้คำตอบ ใบ้ได้ด้วยการเลือกคำตอบบนแผ่นเบาะแสเท่านั้น ห้ามพูดหรือทำท่าใบ้ · <b>คนร้าย</b> เนียนให้รอด · <b>ผู้สมรู้ร่วมคิด</b> รู้คำตอบ ช่วยคนร้ายพาวงไปผิดทาง · <b>พยาน</b> รู้ชื่อฝ่ายร้ายแต่ไม่รู้ว่าใครเป็นใคร · <b>นักสืบ</b> ไม่รู้อะไรเลย ต้องอ่านเบาะแสให้ออก</p>
+    <h3>หนึ่งคดีมี 3 รอบ</h3>
+    <p class="note">แต่ละรอบ ผู้คุมแฟ้มเลือกคำตอบบนแผ่นเบาะแส แล้วทุกคนผลัดกันพูดว่าคิดว่าเป็นการ์ดใบไหน ใครมั่นใจกดชี้ตัวได้ คนละหนึ่งครั้งตลอดคดี ต้องเลือกให้ถูกทั้งคน หลักฐาน และวิธีป่วน รอบ 2 และ 3 ผู้คุมแฟ้มเปลี่ยนแผ่นเบาะแสได้หนึ่งแผ่น</p>
+    <h3>ใครชนะ</h3>
+    <p class="note">ชี้ถูก ฝ่ายดีชนะ เว้นแต่คนร้ายทายถูกว่าใครคือพยาน ฝ่ายร้ายจะพลิกชนะ · ครบสามรอบหรือสิทธิ์ชี้หมดแล้วยังไม่มีใครถูก ฝ่ายร้ายชนะ</p>
+    <div class="row-btns end"><span></span><button class="draw small" id="doneHelp">เข้าใจแล้ว</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/data.js"></script>
+<script src="assets/case-data.js"></script>
+<script src="assets/case.js"></script>
+</body>
+</html>
