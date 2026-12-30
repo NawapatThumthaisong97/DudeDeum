@@ -8,6 +8,8 @@
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const app = $('app');
+  // ?debug=1 shows the connection log at the bottom of the page
+  if (/[?&]debug=1/.test(location.search)) { const pre = document.createElement('pre'); pre.className = 'netlog'; document.body.appendChild(pre); window.CaseNetLog = (l) => { pre.textContent = l.join('\n'); }; }
   const LS = { cid: 'dudedeum.online.cid', name: 'dudedeum.online.name', host: 'dudedeum.online.host' };
   const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } } };
   const params = new URLSearchParams(location.search);
@@ -106,6 +108,7 @@
   const link$ = () => `${location.origin}${location.pathname}?room=${M.code}`;
   function paintStatus() {
     const el = $('netTag'); if (!el) return;
+    if (!M.mode) { el.textContent = ''; return; }
     const v = V();
     const txt = M.mode === 'host'
       ? ({ open: 'ห้องเปิดแล้ว', 'waiting-id': 'กำลังเปิดห้องเดิม', reconnecting: 'กำลังต่อเน็ตใหม่', failed: 'เปิดห้องไม่ได้', unsupported: 'เบราว์เซอร์นี้ไม่รองรับ' }[M.status] || 'กำลังเปิดห้อง')
