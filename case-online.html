@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แฟ้มคดี ออนไลน์ เล่นแยกมือถือ</title>
+<meta name="claude:search" content="แฟ้มคดีแบบออนไลน์ เพื่อนเข้าห้องจากมือถือตัวเองด้วยรหัสหรือ QR บทลับขึ้นแค่ในเครื่องของแต่ละคน เครื่องเจ้าของห้องคุมเกม ต่อกันตรงด้วย WebRTC ไม่ต้องสมัครอะไร">
+<meta name="theme-color" content="#0D0B10">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/case.css">
+<link rel="stylesheet" href="assets/case-online.css">
+</head>
+<body class="case-page">
+
+<nav class="tabs" aria-label="เลือกเกม">
+  <a href="index.html">วงเหล้า dudedeum</a>
+  <a href="case.html" aria-current="page">แฟ้มคดี</a>
+</nav>
+<header class="top">
+  <h1 class="logo">แฟ้ม<span>คดี</span><b>ลับ</b></h1>
+  <div class="count" id="phaseTag">ออนไลน์</div>
+  <button class="icon-btn" id="openHelp" aria-label="วิธีเล่น">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>
+  </button>
+</header>
+<p class="net" id="netTag" data-ok="0"></p>
+<div class="tape" aria-hidden="true"><span>ที่เกิดเหตุ ห้ามผ่าน · ที่เกิดเหตุ ห้ามผ่าน · ที่เกิดเหตุ ห้ามผ่าน · ที่เกิดเหตุ ห้ามผ่าน · ที่เกิดเหตุ ห้ามผ่าน</span></div>
+
+<main class="case-main" id="app"></main>
+
+<div class="sheet" id="help" role="dialog" aria-modal="true" aria-labelledby="helpTitle" hidden>
+  <div class="sheet-box">
+    <div class="sheet-head"><h2 id="helpTitle">เล่นออนไลน์ยังไง</h2><button class="icon-btn" id="closeHelp" aria-label="ปิด"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <p class="note">โหมดนี้ทุกคนเล่นจากมือถือตัวเอง คนหนึ่งกดสร้างห้อง แล้วให้เพื่อนสแกน QR หรือใส่รหัสห้อง 5 ตัว บทลับ คำตอบ และการ์ดที่ฆาตกรเลือก ส่งไปแค่เครื่องที่ควรรู้เท่านั้น</p>
+    <h3>ระหว่างเล่น</h3>
+    <p class="note">ทุกเครื่องเปลี่ยนขั้นพร้อมกัน นักนิติยังอ่านออกเสียงให้ทุกคนหลับตาเหมือนเดิม ฆาตกรเลือกการ์ดในมือถือตัวเองตอนคนอื่นหลับตา พยานเห็นชื่อฝ่ายร้ายในเครื่องตัวเอง กระสุนที่นักนิติวางขึ้นทุกเครื่องทันที กดปุ่ม บทของฉัน เพื่อดูบทอีกครั้งได้ตลอด</p>
+    <h3>ถ้าหลุด</h3>
+    <p class="note">เปิดลิงก์ห้องเดิมในเครื่องเดิม ระบบจะพากลับที่นั่งเดิมเอง ถ้าเปลี่ยนเครื่อง ให้เลือกชื่อเดิมแล้วให้เจ้าของห้องกดอนุมัติ ถ้าเจ้าของห้องหลุด ให้เขาเปิดหน้าเดิมอีกครั้ง ห้องจะกลับมาพร้อมเกมเดิม</p>
+    <h3>ต่อไม่ติด</h3>
+    <p class="note">ให้ทุกคนต่อ Wi-Fi เดียวกันจะติดง่ายสุด ใช้เน็ตมือถือก็ได้แต่บางเครือข่ายอาจช้ากว่า ถ้าไม่ไหวจริง เล่นแบบมือถือเครื่องเดียวที่แท็บแฟ้มคดีได้เหมือนเดิม</p>
+    <div class="row-btns end"><span></span><button class="draw small" id="doneHelp">เข้าใจแล้ว</button></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
+<script src="assets/case-data.js"></script>
+<script src="assets/case-art.js"></script>
+<script src="assets/case-core.js"></script>
+<script src="assets/case-net.js"></script>
+<script src="assets/case-online.js"></script>
+</body>
+</html>

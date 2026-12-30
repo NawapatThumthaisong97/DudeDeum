@@ -1,0 +1,38 @@
+/* แฟ้มคดี online: extra pieces on top of case.css */
+.net { position: relative; z-index: 1; max-width: 620px; margin: 0 auto; padding: 0 18px; font-size: 13px; color: var(--mute); display: flex; align-items: center; gap: 6px; }
+.net::before { content: ''; width: 8px; height: 8px; border-radius: 99px; background: #E5A03B; box-shadow: 0 0 8px #E5A03B; }
+.net[data-ok="1"]::before { background: #2FD08A; box-shadow: 0 0 8px #2FD08A; }
+.net:empty { display: none; }
+.mybar { display: flex; gap: 8px; justify-content: flex-end; }
+.mybar .ghost { min-height: 40px; font-size: 14px; }
+.field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--mute); }
+.field input { height: 50px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--panel2); color: var(--txt); font: inherit; font-size: 18px; }
+.field input:focus { outline: 2px solid var(--tape); border-color: transparent; }
+.link-btn { display: grid; place-items: center; width: 100%; text-decoration: none; }
+.share-row { display: flex; gap: 16px; align-items: center; }
+.qr { width: 148px; height: 148px; flex: none; padding: 6px; border-radius: 12px; background: #fff; }
+.qr svg { width: 100%; height: 100%; }
+.share-txt { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.room-code { font-weight: 600; font-size: 40px; letter-spacing: 4px; color: var(--tape); line-height: 1; }
+.lobby-list { display: flex; flex-direction: column; gap: 8px; }
+.lob { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.lob b { font-weight: 500; font-size: 16px; margin-right: auto; }
+.lob small, .seat-head small { font-size: 12px; color: var(--mute); font-weight: 400; margin-left: 4px; }
+.lob .step { width: 40px; height: 40px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--panel2); color: var(--txt); font-size: 18px; }
+.dot { width: 10px; height: 10px; border-radius: 99px; background: #5A5162; }
+.dot.on { background: #2FD08A; box-shadow: 0 0 8px #2FD08A; }
+.seat.mine { border-color: var(--tape); }
+.seat.off { opacity: .55; }
+.talk.me .talk-mid b { color: var(--tape); }
+.claim { border-color: var(--tape); }
+.claim p { font-size: 15px; }
+.role-box { gap: 8px; }
+.role-box .noir { width: calc(100% + 36px); margin: -18px -18px 4px; height: clamp(170px, 50vw, 260px); }
+.role-box.bad .big { color: #FF6B72; }
+.role-box.good .big { color: #8EC1FF; }
+.role-box .team { align-self: flex-start; }
+.cz.night .secret-box .spread { margin-top: 4px; }
+/* fix: the role, accuse and lab sheets live inside #app, so they stack inside it; #app sat at
+   z-index 1 under the tab links (z-index 2), which stayed on top of a sheet's backdrop and could
+   cover the close button of a tall sheet (12 players), sending a tap to the other game's page */
+.case-page #app { z-index: 3; }

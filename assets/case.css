@@ -178,3 +178,5 @@ button.op { min-height: 40px; border: 1px solid transparent; color: #D8D0DF; fon
   .say, .cz .say { font-size: 38px; }
 }
 @media (prefers-reduced-motion: reduce) { .bar span { transition: none; } }
+.link-btn { display: grid; place-items: center; width: 100%; text-decoration: none; }
+.online-cta { border-color: #5C1A22; }
