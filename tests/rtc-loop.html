@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><title>rtc loop</title></head><body style="font:14px monospace;background:#000;color:#9f9">
+<!-- checks whether this browser can open any WebRTC data channel at all (two connections in one page) -->
+<pre id="o"></pre><script>
+const o = document.getElementById('o'), L = (m) => { o.textContent += m + '\n'; };
+async function run(label, cfg) {
+  const a = new RTCPeerConnection(cfg), b = new RTCPeerConnection(cfg);
+  a.onicecandidate = (e) => { if (e.candidate) { L(label + ' a cand ' + e.candidate.candidate.split(' ').slice(4, 8).join(' ')); b.addIceCandidate(e.candidate); } };
+  b.onicecandidate = (e) => { if (e.candidate) a.addIceCandidate(e.candidate); };
+  a.oniceconnectionstatechange = () => L(label + ' ice ' + a.iceConnectionState);
+  const ch = a.createDataChannel('x');
+  ch.onopen = () => L(label + ' CHANNEL OPEN');
+  const off = await a.createOffer(); await a.setLocalDescription(off); await b.setRemoteDescription(off);
+  const ans = await b.createAnswer(); await b.setLocalDescription(ans); await a.setRemoteDescription(ans);
+}
+L('RTCPeerConnection: ' + typeof RTCPeerConnection);
+run('local', {}).catch((e) => L('local err ' + e));
+setTimeout(() => run('turn', { iceTransportPolicy: 'relay', iceServers: [{ urls: ['turn:eu-0.turn.peerjs.com:3478', 'turn:eu-0.turn.peerjs.com:3478?transport=tcp'], username: 'peerjs', credential: 'peerjsp' }] }).catch((e) => L('turn err ' + e)), 3000);
+</script></body></html>
