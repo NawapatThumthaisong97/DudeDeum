@@ -37,3 +37,4 @@
 .mini.last { box-shadow: 0 0 0 3px var(--yellow); }
 .history .empty { color: var(--sub); font-size: 15px; }
 @media (min-width: 900px) { .deck-main { max-width: 620px; } }
+.history.panel h2 { color: var(--ink); }
