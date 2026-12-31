@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สุ่มไพ่ทีละใบ dudedeum</title>
+<meta name="claude:search" content="สุ่มไพ่ป๊อกทีละใบจากสำรับ 52 ใบ ไม่ซ้ำจนหมดสำรับ แล้วสับใหม่ได้ ดูไพ่ที่ออกไปแล้ว นับใบที่เหลือ ใช้เล่นเกมวงเหล้าปีใหม่ได้ เล่นได้บนมือถือ iPad และคอม">
+<meta name="theme-color" content="#241236">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/cards.css">
+</head>
+<body>
+<nav class="tabs" aria-label="เลือกเกม">
+  <a href="index.html">วงเหล้า dudedeum</a>
+  <a href="case.html">แฟ้มคดี</a>
+  <a href="cards.html" aria-current="page">สุ่มไพ่</a>
+</nav>
+<header class="top">
+  <h1 class="logo">สุ่ม<span>ไพ่</span><b>52</b></h1>
+  <div class="count" id="left">เหลือ 52 ใบ</div>
+</header>
+
+<main class="deck-main">
+  <div class="table">
+    <div class="pile" aria-hidden="true"><span></span><span></span><span></span></div>
+    <button class="playing" id="card" aria-live="polite" aria-label="แตะเพื่อจั่วไพ่"></button>
+  </div>
+  <p class="hint" id="hint">แตะไพ่หรือกดปุ่มจั่วได้เลย</p>
+  <div class="btns deck-btns">
+    <button class="shuffle" id="reshuffle">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.6 0 2.8-1.5 3.9-3.4M14.1 9.4C15.2 7.6 16.4 7 17 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>สับใหม่
+    </button>
+    <button class="draw" id="draw">จั่วไพ่</button>
+  </div>
+  <section class="panel history">
+    <div class="panel-head"><h2>ออกไปแล้ว</h2><span id="drawn">0 ใบ</span></div>
+    <div class="mini-row" id="hist"><p class="empty">ยังไม่มีไพ่ออก</p></div>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="assets/cards.js"></script>
+</body>
+</html>
